@@ -26,8 +26,10 @@
   summary { cursor: pointer; color: var(--accent); font-weight: 700; }
   summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   details p { margin-top: 8px; }
+  details ul { margin: 8px 0 0; padding-left: 1.2em; }
+  details li + li { margin-top: 6px; }
   @media (prefers-reduced-motion: no-preference) {
-    details[open] p { animation: reveal .24s ease-out both; }
+    details[open] p, details[open] ul { animation: reveal .24s ease-out both; }
     @keyframes reveal {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -52,7 +54,11 @@
       <p class="pillar-description">他の会社の開発を手伝う</p>
       <details>
         <summary>たとえば</summary>
-        <p>別の会社のチームに入って、アプリ作りを手伝う。</p>
+        <ul>
+          <li><strong>R銀行</strong>のカードローン・住宅ローンを申し込む仕組み</li>
+          <li><strong>エポスカード</strong>のクレジットカードを申し込む仕組み</li>
+          <li><strong>SPAT4</strong>で馬券を買う仕組みと、売上を管理する仕組み</li>
+        </ul>
       </details>
     </article>
     <article>
