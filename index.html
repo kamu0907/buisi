@@ -21,31 +21,20 @@
   h3 { margin: 0 0 4px; color: var(--accent); font-size: 20px; }
   h3 small { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; }
   header p { max-width: 78ch; margin-top: 9px; }
-  .revenue { margin-top: auto; padding-top: 9px; color: var(--muted); font-size: .94rem; }
-  .revenue strong { color: var(--ink); }
-  dl { margin: 0; }
-  .example { display: grid; grid-template-columns: 10rem 1fr; gap: 14px; padding: 6px 0; }
-  .example + .example { border-top: 1px solid var(--line); }
-  dt { color: var(--accent); font-weight: 750; }
-  dd { margin: 0; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  .filters[hidden] { display: none; }
-  .filters button { padding: 6px 13px; border: 1px solid #a6b9ad; border-radius: 999px; background: white; color: var(--accent); font: inherit; cursor: pointer; }
-  .filters button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
-  .filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .example[hidden] { display: none; }
-  .example.active { border-top: 0; padding-inline: 10px; background: #edf5ef; border-radius: 6px; }
+  details { margin: 10px 0 0; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  details p { margin-top: 8px; }
   @media (prefers-reduced-motion: no-preference) {
-    .example.active { animation: reveal .26s ease-out both; }
+    details[open] p { animation: reveal .24s ease-out both; }
     @keyframes reveal {
-      from { opacity: .45; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
   }
   @media (max-width: 700px) {
     main { width: calc(100% - 28px); margin: 14px auto; }
-    .grid, .example { grid-template-columns: 1fr; }
-    .example { gap: 2px; }
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -53,70 +42,37 @@
 <main>
   <header>
     <h1>IT開発会社って、どんな仕事をしているの？</h1>
-    <p>たとえば、電話で予約を受けている飲食店が「ネットで予約を受けたい」と考えたとします。お客さんが空いている時間を見て予約でき、お店は予約を一覧で確認できます。こうした仕組みに、IT会社は主に3つの形で関わります。</p>
+    <p>仕事の形を、大きく3つに分けて紹介します。</p>
   </header>
 
-  <section aria-labelledby="models">
-    <h2 id="models">チームに入る・依頼を受けて作る・サービスを提供する</h2>
-    <div class="grid">
-      <article>
-        <h3>チームに入る <small>SES</small></h3>
-        <p>すでにシステムを作っている会社のチームに加わり、開発の一部を担当します。</p>
-        <p class="revenue"><strong>主な売上</strong>　チームに入って仕事をした期間などに応じた報酬</p>
-      </article>
-      <article>
-        <h3>依頼を受けて作る <small>受託開発（SIS）</small></h3>
-        <p>お店や会社から「こういうものが欲しい」と相談を受け、希望に合わせて作ります。</p>
-        <p class="revenue"><strong>主な売上</strong>　作る費用や、公開後のサポート費用</p>
-      </article>
-      <article>
-        <h3>サービスを提供する <small>自社プロダクト</small></h3>
-        <p>自分たちでサービスを作り、同じサービスをいろいろなお店や会社に使ってもらいます。</p>
-        <p class="revenue"><strong>主な売上</strong>　サービスを使う人からの月額料金など</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="panel" aria-labelledby="booking">
-    <h2 id="booking">飲食店のネット予約で比べてみる</h2>
-    <div class="filters" role="group" aria-label="予約システムの例を選ぶ" hidden>
-      <button type="button" data-model="all" aria-pressed="true">すべて</button>
-      <button type="button" data-model="ses" aria-pressed="false">チームに入る</button>
-      <button type="button" data-model="sis" aria-pressed="false">依頼を受けて作る</button>
-      <button type="button" data-model="product" aria-pressed="false">サービスを提供する</button>
-    </div>
-    <dl aria-live="polite">
-      <div class="example" data-model="ses"><dt>SES</dt><dd>予約サービスを作っている別のIT会社のチームに入り、たとえば、お客さんが予約日時を選ぶ画面を担当します。</dd></div>
-      <div class="example" data-model="sis"><dt>SIS（受託開発）</dt><dd>飲食店から直接依頼を受け、「コースごとに予約できる時間を変えたい」など、そのお店のやり方に合わせて作ります。</dd></div>
-      <div class="example" data-model="product"><dt>自社プロダクト</dt><dd>IT会社があらかじめ予約サービスを作っておきます。お店は申し込んで、営業時間や空き枠を設定すれば使い始められます。</dd></div>
-    </dl>
+  <section class="grid" aria-label="IT開発会社の3つの仕事">
+    <article>
+      <h3>他の会社の開発を手伝う <small>SES</small></h3>
+      <details>
+        <summary>たとえば</summary>
+        <p>別の会社のチームに入って、アプリ作りを手伝う。</p>
+      </details>
+    </article>
+    <article>
+      <h3>頼まれたものを作る <small>受託開発（SIS）</small></h3>
+      <details>
+        <summary>たとえば</summary>
+        <p>飲食店に頼まれて、そのお店のホームページを作る。</p>
+      </details>
+    </article>
+    <article>
+      <h3>自分たちのサービスを出す <small>自社プロダクト</small></h3>
+      <details>
+        <summary>たとえば</summary>
+        <p>予約サービスを作って、いろいろなお店に使ってもらう。</p>
+      </details>
+    </article>
   </section>
 
   <section class="panel" aria-labelledby="work">
-    <h2 id="work">私がやっていること</h2>
-    <p>普段は企業のチームに入り、古くなったシステムを作り直す仕事をしています。新しい仕組みをどう作るか考えたり、これまで登録してきた情報を新しい仕組みに引き継いだりします。お店や会社から依頼を受けてホームページを作る仕事や、自分でサービスを試しに作ることもあります。</p>
+    <h2 id="work">僕がやっていること</h2>
+    <p>普段は企業のチームに入って、古くなったシステムを作り直す仕事をしています。お店や会社から頼まれて、ホームページを作ることもあります。</p>
   </section>
 </main>
-<script>
-  const filters = document.querySelector('.filters');
-  const buttons = filters.querySelectorAll('button');
-  const examples = document.querySelectorAll('.example');
-  filters.hidden = false;
-
-  filters.addEventListener('click', (event) => {
-    const selected = event.target.closest('button');
-    if (!selected) return;
-
-    const model = selected.dataset.model;
-    buttons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button === selected));
-    });
-    examples.forEach((example) => {
-      const matches = example.dataset.model === model;
-      example.hidden = model !== 'all' && !matches;
-      example.classList.toggle('active', matches);
-    });
-  });
-</script>
 </body>
 </html>
