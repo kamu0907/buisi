@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT開発会社って、どんな仕事をしているの？</title>
+<style>
+  :root { --accent: #285b4e; --ink: #24332d; --muted: #4c6056; --line: #d9e2db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f8f4; color: var(--ink); font: 16px/1.7 system-ui, "Yu Gothic", Meiryo, sans-serif; }
+  main { width: min(1120px, 100% - 48px); margin: 32px auto; }
+  header { padding: 12px 0 21px; border-bottom: 2px solid var(--accent); }
+  h1 { margin: 6px 0 4px; font-size: clamp(25px, 4vw, 43px); line-height: 1.35; }
+  p { margin: 0; }
+  header p { color: var(--muted); }
+  section { margin-top: 22px; }
+  h2 { font-size: clamp(20px, 2.3vw, 25px); margin: 0 0 10px; line-height: 1.4; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  article, .panel { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  article { border-top: 4px solid var(--accent); display: flex; flex-direction: column; }
+  h3 { margin: 0 0 4px; color: var(--accent); font-size: 20px; }
+  .revenue { margin-top: auto; padding-top: 9px; color: var(--muted); font-size: .94rem; }
+  .revenue strong { color: var(--ink); }
+  dl { margin: 0; }
+  .example { display: grid; grid-template-columns: 10rem 1fr; gap: 14px; padding: 6px 0; }
+  .example + .example { border-top: 1px solid var(--line); }
+  dt { color: var(--accent); font-weight: 750; }
+  dd { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .filters[hidden] { display: none; }
+  .filters button { padding: 6px 13px; border: 1px solid #a6b9ad; border-radius: 999px; background: white; color: var(--accent); font: inherit; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+  .filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .example[hidden] { display: none; }
+  .example.active { border-top: 0; padding-inline: 10px; background: #edf5ef; border-radius: 6px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .example.active { animation: reveal .26s ease-out both; }
+    @keyframes reveal {
+      from { opacity: .45; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  @media (max-width: 700px) {
+    main { width: calc(100% - 28px); margin: 14px auto; }
+    .grid, .example { grid-template-columns: 1fr; }
+    .example { gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>IT開発会社って、どんな仕事をしているの？</h1>
+    <p>SES・受託開発・自社プロダクトで、仕事の受け方と売上の立ち方はどう違うか。</p>
+  </header>
+
+  <section aria-labelledby="models">
+    <h2 id="models">IT開発の3つの仕事の形</h2>
+    <div class="grid">
+      <article>
+        <h3>SES</h3>
+        <p>エンジニアが顧客のプロジェクトに参画し、設計や開発を支援します。</p>
+        <p class="revenue"><strong>主な売上</strong>　参画期間や稼働に応じた報酬</p>
+      </article>
+      <article>
+        <h3>SIS（受託開発）</h3>
+        <p>顧客から依頼を受け、業務システムやWebサイトなどを作ります。</p>
+        <p class="revenue"><strong>主な売上</strong>　開発費、公開後の保守・運用費</p>
+      </article>
+      <article>
+        <h3>自社プロダクト</h3>
+        <p>自社でサービスを企画・開発し、複数の企業や個人に提供します。</p>
+        <p class="revenue"><strong>主な売上</strong>　月額利用料、販売代金など</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="booking">
+    <h2 id="booking">同じ予約システムでも、仕事の受け方が違う</h2>
+    <div class="filters" role="group" aria-label="予約システムの例を選ぶ" hidden>
+      <button type="button" data-model="all" aria-pressed="true">すべて</button>
+      <button type="button" data-model="ses" aria-pressed="false">SES</button>
+      <button type="button" data-model="sis" aria-pressed="false">SIS</button>
+      <button type="button" data-model="product" aria-pressed="false">自社プロダクト</button>
+    </div>
+    <dl aria-live="polite">
+      <div class="example" data-model="ses"><dt>SES</dt><dd>他社の開発チームに入り、予約システムの設計や開発を担当する。</dd></div>
+      <div class="example" data-model="sis"><dt>SIS（受託開発）</dt><dd>お店から依頼を受け、そのお店の受付方法に合った予約システムを作る。</dd></div>
+      <div class="example" data-model="product"><dt>自社プロダクト</dt><dd>自社で予約サービスを作り、複数のお店に月額で使ってもらう。</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" aria-labelledby="work">
+    <h2 id="work">私がやっていること</h2>
+    <p>普段は企業の開発プロジェクトに入り、システムの設計や、既存データを新しいシステムに移す仕事をしています。ホームページやWebシステムの受託開発、自社サービスの試作にも取り組んでいます。</p>
+  </section>
+</main>
+<script>
+  const filters = document.querySelector('.filters');
+  const buttons = filters.querySelectorAll('button');
+  const examples = document.querySelectorAll('.example');
+  filters.hidden = false;
+
+  filters.addEventListener('click', (event) => {
+    const selected = event.target.closest('button');
+    if (!selected) return;
+
+    const model = selected.dataset.model;
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button === selected));
+    });
+    examples.forEach((example) => {
+      const matches = example.dataset.model === model;
+      example.hidden = model !== 'all' && !matches;
+      example.classList.toggle('active', matches);
+    });
+  });
+</script>
+</body>
+</html>
