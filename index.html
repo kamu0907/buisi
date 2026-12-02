@@ -18,8 +18,8 @@
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   article, .panel { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
   article { border-top: 4px solid var(--accent); display: flex; flex-direction: column; }
-  h3 { margin: 0 0 4px; color: var(--accent); font-size: 20px; }
-  h3 small { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; }
+  h3 { margin: 0 0 4px; color: var(--accent); font-size: clamp(32px, 4vw, 48px); line-height: 1.2; letter-spacing: .02em; }
+  .pillar-description { margin: 4px 0 0; font-weight: 650; }
   header p { max-width: 78ch; margin-top: 9px; }
   details { margin: 10px 0 0; }
   summary { cursor: pointer; color: var(--accent); font-weight: 700; }
@@ -47,21 +47,24 @@
 
   <section class="grid" aria-label="IT開発会社の3つの仕事">
     <article>
-      <h3>他の会社の開発を手伝う <small>SES</small></h3>
+      <h3>SES</h3>
+      <p class="pillar-description">他の会社の開発を手伝う</p>
       <details>
         <summary>たとえば</summary>
         <p>別の会社のチームに入って、アプリ作りを手伝う。</p>
       </details>
     </article>
     <article>
-      <h3>頼まれたものを作る <small>受託開発（SIS）</small></h3>
+      <h3>SIS</h3>
+      <p class="pillar-description">頼まれたものを作る</p>
       <details>
         <summary>たとえば</summary>
         <p>飲食店に頼まれて、そのお店のホームページを作る。</p>
       </details>
     </article>
     <article>
-      <h3>自分たちのサービスを出す <small>自社プロダクト</small></h3>
+      <h3>自社開発</h3>
+      <p class="pillar-description">自分たちのサービスを出す</p>
       <details>
         <summary>たとえば</summary>
         <p>予約サービスを作って、いろいろなお店に使ってもらう。</p>
