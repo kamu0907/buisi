@@ -19,6 +19,8 @@
   article, .panel { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
   article { border-top: 4px solid var(--accent); display: flex; flex-direction: column; }
   h3 { margin: 0 0 4px; color: var(--accent); font-size: 20px; }
+  h3 small { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; }
+  header p { max-width: 78ch; margin-top: 9px; }
   .revenue { margin-top: auto; padding-top: 9px; color: var(--muted); font-size: .94rem; }
   .revenue strong { color: var(--ink); }
   dl { margin: 0; }
@@ -51,48 +53,48 @@
 <main>
   <header>
     <h1>IT開発会社って、どんな仕事をしているの？</h1>
-    <p>SES・受託開発・自社プロダクトで、仕事の受け方と売上の立ち方はどう違うか。</p>
+    <p>たとえば、電話で予約を受けている飲食店が「ネットで予約を受けたい」と考えたとします。お客さんが空いている時間を見て予約でき、お店は予約を一覧で確認できます。こうした仕組みに、IT会社は主に3つの形で関わります。</p>
   </header>
 
   <section aria-labelledby="models">
-    <h2 id="models">IT開発の3つの仕事の形</h2>
+    <h2 id="models">チームに入る・依頼を受けて作る・サービスを提供する</h2>
     <div class="grid">
       <article>
-        <h3>SES</h3>
-        <p>エンジニアが顧客のプロジェクトに参画し、設計や開発を支援します。</p>
-        <p class="revenue"><strong>主な売上</strong>　参画期間や稼働に応じた報酬</p>
+        <h3>チームに入る <small>SES</small></h3>
+        <p>すでにシステムを作っている会社のチームに加わり、開発の一部を担当します。</p>
+        <p class="revenue"><strong>主な売上</strong>　チームに入って仕事をした期間などに応じた報酬</p>
       </article>
       <article>
-        <h3>SIS（受託開発）</h3>
-        <p>顧客から依頼を受け、業務システムやWebサイトなどを作ります。</p>
-        <p class="revenue"><strong>主な売上</strong>　開発費、公開後の保守・運用費</p>
+        <h3>依頼を受けて作る <small>受託開発（SIS）</small></h3>
+        <p>お店や会社から「こういうものが欲しい」と相談を受け、希望に合わせて作ります。</p>
+        <p class="revenue"><strong>主な売上</strong>　作る費用や、公開後のサポート費用</p>
       </article>
       <article>
-        <h3>自社プロダクト</h3>
-        <p>自社でサービスを企画・開発し、複数の企業や個人に提供します。</p>
-        <p class="revenue"><strong>主な売上</strong>　月額利用料、販売代金など</p>
+        <h3>サービスを提供する <small>自社プロダクト</small></h3>
+        <p>自分たちでサービスを作り、同じサービスをいろいろなお店や会社に使ってもらいます。</p>
+        <p class="revenue"><strong>主な売上</strong>　サービスを使う人からの月額料金など</p>
       </article>
     </div>
   </section>
 
   <section class="panel" aria-labelledby="booking">
-    <h2 id="booking">同じ予約システムでも、仕事の受け方が違う</h2>
+    <h2 id="booking">飲食店のネット予約で比べてみる</h2>
     <div class="filters" role="group" aria-label="予約システムの例を選ぶ" hidden>
       <button type="button" data-model="all" aria-pressed="true">すべて</button>
-      <button type="button" data-model="ses" aria-pressed="false">SES</button>
-      <button type="button" data-model="sis" aria-pressed="false">SIS</button>
-      <button type="button" data-model="product" aria-pressed="false">自社プロダクト</button>
+      <button type="button" data-model="ses" aria-pressed="false">チームに入る</button>
+      <button type="button" data-model="sis" aria-pressed="false">依頼を受けて作る</button>
+      <button type="button" data-model="product" aria-pressed="false">サービスを提供する</button>
     </div>
     <dl aria-live="polite">
-      <div class="example" data-model="ses"><dt>SES</dt><dd>他社の開発チームに入り、予約システムの設計や開発を担当する。</dd></div>
-      <div class="example" data-model="sis"><dt>SIS（受託開発）</dt><dd>お店から依頼を受け、そのお店の受付方法に合った予約システムを作る。</dd></div>
-      <div class="example" data-model="product"><dt>自社プロダクト</dt><dd>自社で予約サービスを作り、複数のお店に月額で使ってもらう。</dd></div>
+      <div class="example" data-model="ses"><dt>SES</dt><dd>予約サービスを作っている別のIT会社のチームに入り、たとえば、お客さんが予約日時を選ぶ画面を担当します。</dd></div>
+      <div class="example" data-model="sis"><dt>SIS（受託開発）</dt><dd>飲食店から直接依頼を受け、「コースごとに予約できる時間を変えたい」など、そのお店のやり方に合わせて作ります。</dd></div>
+      <div class="example" data-model="product"><dt>自社プロダクト</dt><dd>IT会社があらかじめ予約サービスを作っておきます。お店は申し込んで、営業時間や空き枠を設定すれば使い始められます。</dd></div>
     </dl>
   </section>
 
   <section class="panel" aria-labelledby="work">
     <h2 id="work">私がやっていること</h2>
-    <p>普段は企業の開発プロジェクトに入り、システムの設計や、既存データを新しいシステムに移す仕事をしています。ホームページやWebシステムの受託開発、自社サービスの試作にも取り組んでいます。</p>
+    <p>普段は企業のチームに入り、古くなったシステムを作り直す仕事をしています。新しい仕組みをどう作るか考えたり、これまで登録してきた情報を新しい仕組みに引き継いだりします。お店や会社から依頼を受けてホームページを作る仕事や、自分でサービスを試しに作ることもあります。</p>
   </section>
 </main>
 <script>
