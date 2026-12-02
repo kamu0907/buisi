@@ -27,7 +27,8 @@
   summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   details p { margin-top: 8px; }
   details ul { margin: 8px 0 0; padding-left: 1.2em; }
-  details li + li { margin-top: 6px; }
+  details li + li { margin-top: 10px; }
+  details a { color: var(--accent); text-underline-offset: .2em; }
   @media (prefers-reduced-motion: no-preference) {
     details[open] p, details[open] ul { animation: reveal .24s ease-out both; }
     @keyframes reveal {
@@ -67,19 +68,21 @@
       <details>
         <summary>たとえば</summary>
         <ul>
-          <li><strong>工事会社のホームページ</strong>。仕事内容や施工事例を見て、問い合わせができる。</li>
-          <li><strong>高校生向けの就職情報サイト</strong>。地域や職種から会社を探せる。</li>
+          <li><strong>漫画喫茶のPOSシステム開発</strong>。お店の受付や会計で使うレジの仕組みを作る。</li>
+          <li><strong>ホームページ制作</strong>。会社の仕事内容や施工事例を紹介する。<br><a href="https://toyasougyo.com/" target="_blank" rel="noopener noreferrer">制作実績を見る（戸谷総業）</a></li>
+          <li><strong>ドッキリ番組の制作協力</strong>。番組の演出で使う、架空の会社のホームページを作る。</li>
         </ul>
       </details>
     </article>
     <article>
       <h3>自社開発</h3>
-      <p class="pillar-description">自分たちのサービスを出す</p>
+      <p class="pillar-description">LINE公式アカウントの管理・活用サービス</p>
       <details>
         <summary>たとえば</summary>
         <ul>
-          <li><strong>飲食店の空席共有サービス</strong>。お店がLINEで空席情報を更新し、お客さんがスマホで確認できる。</li>
-          <li><strong>LINEの翻訳サービス</strong>。メッセージを送ると、選んだ言語に翻訳して返してくれる。</li>
+          <li><strong>翻訳</strong>。LINE公式アカウントに送ったメッセージを、選んだ言語に翻訳する。</li>
+          <li><strong>美容室・飲食店の予約</strong>。お店のLINEから来店予約を受け付ける。</li>
+          <li><strong>介護施設の面談予約</strong>。入所を検討している人や家族が、施設の担当者に相談する日時を予約できる。</li>
         </ul>
       </details>
     </article>
