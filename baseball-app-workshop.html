@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>野球の解説アプリができるまで</title>
+<style>
+:root{--accent:#285b4e;--ink:#24332d;--muted:#4c6056;--line:#d9e2db;--pale:#edf5ef}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:var(--ink);font:18px/1.65 system-ui,"Yu Gothic",Meiryo,sans-serif}
+main{width:min(1120px,calc(100% - 48px));margin:32px auto 48px}
+header{padding:10px 0 22px;border-bottom:2px solid var(--accent)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:0 0 10px;letter-spacing:-.035em}header p,p{margin:0}
+header p,.note{color:var(--muted)}section{margin-top:26px;scroll-margin-top:18px}
+h2{font-size:clamp(23px,3vw,31px);margin:0 0 10px;line-height:1.35}
+h3{font-size:21px;margin:0 0 6px;color:var(--accent)}a{color:var(--accent)}
+.panel,.flow li{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 21px}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.flow li{position:relative;border-top:4px solid var(--accent)}
+.flow li+li::before{content:"→";position:absolute;left:-24px;top:40%;color:var(--accent);font-weight:bold}
+.flow strong{display:block;margin-bottom:5px}.note{font-size:.89rem;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.action,button{display:inline-block;background:var(--accent);color:white;border:1px solid var(--accent);border-radius:8px;padding:7px 14px;font:inherit;text-decoration:none;cursor:pointer}
+button{background:white;color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.modes{margin:0}.modes div{display:grid;grid-template-columns:10rem 1fr;gap:10px;padding:8px 0}.modes div+div{border-top:1px solid var(--line)}dt{font-weight:bold;color:var(--accent)}dd{margin:0}
+ol.steps{margin:0;padding-left:1.45em}.steps li+li{margin-top:8px}
+blockquote{margin:12px 0 0;border-left:4px solid var(--accent);padding:12px 16px;background:var(--pale);border-radius:0 8px 8px 0}
+details{margin-top:12px}summary{color:var(--accent);font-weight:700;cursor:pointer}details p{margin:8px 0}
+@media(max-width:720px){body{font-size:16px}main{width:calc(100% - 28px);margin-top:18px}.flow,.modes div{grid-template-columns:1fr}.flow{gap:24px}.flow li+li::before{content:"↓";left:20px;top:-26px}.modes div{gap:2px}}
+@media print{body{background:white;font-size:12pt}main{width:100%;margin:0}section{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>野球の解説アプリができるまで</h1>
+  <p>「動画を動かしながら、ここって指して説明したい」を、iPadで使えるアプリに。</p>
+</header>
+<section aria-labelledby="overview">
+  <h2 id="overview">作ってから、iPadで使えるようになるまで</h2>
+  <ol class="flow">
+    <li><h3>ChatGPT</h3><strong>作りたいものを伝える</strong><p>「再生しながら線を引きたい」「声も入れたい」と伝えて、アプリのファイルを作る。</p></li>
+    <li><h3>GitHub</h3><strong>アプリのファイルを置く</strong><p>作ったファイルを保存する。あとから機能を足したときも、変更の履歴が残る。</p></li>
+    <li><h3>GitHub Pages</h3><strong>URLで開けるようにする</strong><p>GitHubに置いたアプリを公開する。iPadのSafariでURLを開くと、アプリが使える。</p></li>
+  </ol>
+  <p class="note">今回のアプリで選んだ野球動画や録った声は端末内で処理されます。GitHubに置くのはアプリのファイルです。</p>
+</section>
+<section class="panel" aria-labelledby="demo">
+  <h2 id="demo">完成したアプリを触ってみる</h2>
+  <p>動画を選ぶ → 再生しながら線を引く → 声を入れて保存する</p>
+  <dl class="modes">
+    <div><dt>録画</dt><dd>「マイクも録る」を選んで録画開始。停止や巻き戻しも含め、話しながら操作した流れが残る。</dd></div>
+    <div><dt>動画を書き出す</dt><dd>線や事前に録った声を元の再生位置に合わせる。編集のために止めた時間は入らない。</dd></div>
+  </dl>
+  <div class="actions"><a class="action" href="https://kamu0907.github.io/movie_edit_prot/" target="_blank" rel="noopener">野球の解説アプリを開く</a></div>
+</section>
+<section class="panel" aria-labelledby="practice">
+  <h2 id="practice">自分のURLで、小さなアプリを公開してみる</h2>
+  <ol class="steps">
+    <li><strong>GitHubに置き場所を作る。</strong> 自分のアカウントで、練習用のリポジトリを用意する。</li>
+    <li><strong>ChatGPTとGitHubをつなぐ。</strong> 接続するアカウントと、操作を許可するリポジトリを確認する。</li>
+    <li><strong>ChatGPTに下の例を送る。</strong> プレビューしたら、ファイルをGitHubの練習用リポジトリに置く。</li>
+    <li><strong>GitHub Pagesで公開する。</strong> 表示されたURLをSafariで開いて、ボタンが動くか試す。</li>
+  </ol>
+  <blockquote id="example">スマホでも使える、野球の得点カウンターを作って。先攻と後攻に「＋１」ボタンをつけて、最初はどちらも０点にして。HTMLファイル１つで動くようにして。</blockquote>
+  <div class="actions"><button type="button" id="copy">例文をコピー</button><span id="copy-status" role="status"></span></div>
+  <details>
+    <summary>公開するときに見る設定</summary>
+    <p>練習用リポジトリの Settings → Pages で「Deploy from a branch」を選び、HTMLを置いたブランチとフォルダを指定する。たとえば main の直下に index.html を置いた場合は main と / (root) を選ぶ。</p>
+    <a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pagesの設定ガイド</a>
+  </details>
+</section>
+<section class="panel" aria-labelledby="field">
+  <h2 id="field">普段の指導でどう使えそうか</h2>
+  <p>練習後に選手へフォームの解説を返すなら、どんな場面で使えそうか。まず解説動画を１本作って、選手や他のコーチの反応を聞いてみる。</p>
+</section>
+</main>
+<script>
+const copy = document.querySelector('#copy');
+const status = document.querySelector('#copy-status');
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(document.querySelector('#example').textContent.trim());
+    status.textContent = 'コピーしました。';
+  } catch {
+    status.textContent = '例文を選択してコピーしてください。';
+  }
+});
+</script>
+</body>
+</html>
